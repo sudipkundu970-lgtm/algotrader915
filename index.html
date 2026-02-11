@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoTrader 915 | Systematic Trading Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #00d2ff; --accent: #10b981; --dark: #020617; --card: #0f172a; --star: #ffc107; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: var(--dark); color: #f1f5f9; scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* 1. FIXED MARKET TICKER (NIFTY & BANK NIFTY) */
+        .ticker-wrap { width: 100%; overflow: hidden; background: #0f172a; color: var(--primary); padding: 12px 0; font-weight: 700; border-bottom: 2px solid var(--primary); position: fixed; top: 0; z-index: 2000; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+        .ticker { display: inline-block; white-space: nowrap; animation: ticker 40s linear infinite; font-size: 0.95rem; }
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* 2. NAVIGATION */
+        nav { background: rgba(2, 6, 23, 0.98); padding: 1.5rem 10%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 46px; z-index: 1000; border-bottom: 1px solid #1e2937; backdrop-filter: blur(10px); }
+        .logo { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; color: var(--primary); }
+        nav ul { display: flex; list-style: none; gap: 30px; margin: 0; }
+        nav ul li a { text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* 3. HERO SECTION (ULTRA TALL) */
+        .hero { height: 95vh; background: linear-gradient(rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.85)), url('https://images.unsplash.com/photo-1611974717482-480927ff7435?auto=format&fit=crop&q=80&w=2000'); background-size: cover; background-attachment: fixed; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 10%; }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 5rem; line-height: 1.1; margin: 0; }
+        .hero p { font-size: 1.8rem; color: var(--primary); margin: 30px 0; }
+
+        /* 4. MEGA FREE SIGNAL BOX (TELEGRAM LINK) */
+        .free-signal-box { background: linear-gradient(45deg, #1e2937, #0f172a); border: 2px solid var(--primary); padding: 60px; border-radius: 40px; width: 75%; margin: -120px auto 80px auto; position: relative; z-index: 10; text-align: center; box-shadow: 0 30px 60px rgba(0, 210, 255, 0.2); }
+        .free-signal-box h2 { font-family: 'Montserrat', sans-serif; color: #fff; font-size: 2.5rem; margin-top: 0; }
+        .cta-tg-btn { display: inline-block; background: #229ED9; color: white; padding: 22px 55px; border-radius: 60px; text-decoration: none; font-weight: 700; font-size: 1.5rem; transition: 0.4s; box-shadow: 0 15px 30px rgba(34, 158, 217, 0.4); }
+
+        /* 5. STATS GRID */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; padding: 60px 10%; background: #fff; text-align: center; border-radius: 30px; width: 80%; margin: 0 auto 100px auto; box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+        .stat-card h2 { font-size: 3.5rem; color: #0f172a; margin: 0; font-family: 'Montserrat', sans-serif; }
+        .stat-card p { color: #64748b; font-weight: 700; text-transform: uppercase; }
+
+        /* 6. GENERAL SECTION SETUP */
+        section { padding: 150px 10%; border-bottom: 1px solid #1e2937; }
+        .section-title { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; text-align: center; margin-bottom: 100px; color: var(--primary); }
+
+        /* 7. DETAILED PRODUCT CARDS (INDIA PRICING) */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 50px; }
+        .card { background: var(--card); padding: 60px 40px; border-radius: 40px; border: 1px solid #1e2937; text-align: left; transition: 0.5s; }
+        .card:hover { transform: translateY(-15px); border-color: var(--primary); }
+        .card img { width: 100%; height: 260px; object-fit: cover; border-radius: 25px; margin-bottom: 40px; border: 1px solid #334155; }
+        .price { font-size: 4rem; color: var(--accent); font-weight: 700; margin: 30px 0; font-family: 'Montserrat', sans-serif; text-align: center; display: block; }
+        .card ul { list-style: none; padding: 0; margin-bottom: 40px; }
+        .card ul li { margin-bottom: 18px; color: #94a3b8; font-size: 1.15rem; border-left: 4px solid var(--primary); padding-left: 15px; }
+
+        /* 8. MEGA REVIEWS */
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .review-card { background: #111827; padding: 45px; border-radius: 25px; border-top: 6px solid var(--primary); }
+        .rating { color: var(--star); font-size: 1.3rem; margin-bottom: 20px; }
+
+        /* 9. FAQ STYLING */
+        .faq-item { margin-bottom: 40px; border-bottom: 1px solid #1e2937; padding-bottom: 30px; }
+        .faq-item h3 { color: var(--primary); font-size: 1.6rem; margin-bottom: 15px; }
+        .faq-item p { color: #94a3b8; font-size: 1.1rem; line-height: 1.8; }
+
+        /* 10. CONTACT FORM */
+        .contact-box { max-width: 900px; margin: 0 auto; background: var(--card); padding: 70px; border-radius: 40px; border: 1px solid #1e2937; }
+        .form-row { margin-bottom: 25px; }
+        .form-row input, .form-row textarea { width: 100%; padding: 20px; background: #020617; border: 1px solid #1e2937; border-radius: 12px; color: white; outline: none; }
+        .submit-btn { background: var(--primary); color: #020617; padding: 22px; border: none; border-radius: 60px; font-weight: 700; width: 100%; font-size: 1.3rem; cursor: pointer; transition: 0.4s; }
+
+        /* FLOATING TELEGRAM */
+        .floating-tg { position: fixed; bottom: 40px; right: 40px; background: #229ED9; color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: bold; z-index: 2000; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+
+        footer { text-align: center; padding: 120px; background: #010409; }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">NIFTY 50: 22,123.45 (+0.45%) &nbsp;&nbsp; | &nbsp;&nbsp; BANK NIFTY: 46,789.20 (+1.10%) &nbsp;&nbsp; | &nbsp;&nbsp; 9/15 EMA SIGNAL: BULLISH &nbsp;&nbsp; | &nbsp;&nbsp; PINE SCRIPT V5 ACTIVE &nbsp;&nbsp; | &nbsp;&nbsp; ALGO TRADING LIVE</div>
+    </div>
+
+    <nav>
+        <div class="logo">AlgoTrader 915</div>
+        <ul>
+            <li><a href="#store">PRICING</a></li>
+            <li><a href="#reviews">REVIEWS</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>BUILDING DATA-DRIVEN <br>FORTUNES</h1>
+        <p>Scientific 9/15 EMA Strategies & Expert Pine Script Development</p>
+    </header>
+
+    <div class="free-signal-box">
+        <h2>🚀 GET FREE TRADING SIGNALS</h2>
+        <p>Join our exclusive community to receive daily live market analysis, 9/15 EMA entry points, and professional trading guides for absolutely FREE.</p>
+        <a href="https://t.me/algotrading915" class="cta-tg-btn">JOIN TELEGRAM FOR FREE TRADES</a>
+        <p style="margin-top: 20px; color: var(--accent); font-weight: 700;">● LIVE 9/15 EMA ALERTS ● 500+ BACKTESTED RESULTS ● NO HIDDEN FEES</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><h2>500+</h2><p>BACKTESTS RUN</p></div>
+        <div class="stat-card"><h2>1000+</h2><p>TRADERS HELPED</p></div>
+        <div class="stat-card"><h2>30+</h2><p>PREMIUM TOOLS</p></div>
+    </div>
+
+    <section id="store">
+        <h2 class="section-title">Premium Algo Solutions</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1642790103300-e38da0118597?auto=format&fit=crop&q=80&w=1000">
+                <h3 style="font-size: 2.2rem; color: white;">Trend Master Pro</h3>
+                <p>Institutional grade 9/15 EMA trend-following solution for TradingView.</p>
+                <span class="price">₹1,499</span>
+                <ul>
+                    <li>✅ Proprietary 9/15 EMA Logic</li>
+                    <li>✅ Built-in Noise Reduction Filters</li>
+                    <li>✅ Real-time Alerts for Mobile & PC</li>
+                    <li>✅ Lifetime Version Updates & Support</li>
+                </ul>
+                <a href="mailto:algotrader915@gmail.com" class="cta-tg-btn" style="width:100%; text-align:center; display:block;">GET LICENSE</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=1000">
+                <h3 style="font-size: 2.2rem; color: white;">Pine Script Mastery</h3>
+                <p>Master the art of algorithmic trading and automation with Pine Script v5.</p>
+                <span class="price">₹2,999</span>
+                <ul>
+                    <li>✅ Zero-to-Pro Coding Masterclass</li>
+                    <li>✅ Strategy Automation & Backtesting</li>
+                    <li>✅ Custom Indicator Development</li>
+                    <li>✅ MS Excel Journal Integration</li>
+                </ul>
+                <a href="mailto:algotrader915@gmail.com" class="cta-tg-btn" style="width:100%; text-align:center; display:block;">ENROLL NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2 class="section-title">Trader Testimonials</h2>
+        <div class="review-grid">
+            <div class="review-card"><div class="rating">★★★★★</div><p>"The 9/15 EMA logic is a masterpiece. Highly accurate!"</p><strong>Amit Verma</strong></div>
+            <div class="review-card"><div class="rating">★★★★★</div><p>"Pine Script mastery helped me build my first bot."</p><strong>Vikram Singh</strong></div>
+            <div class="review-card"><div class="rating">★★★★★</div><p>"The Excel journal integration is a game-changer."</p><strong>Priya Iyer</strong></div>
+        </div>
+        <p style="text-align:center; margin-top:60px; color:#4b5563;">+27 more verified success stories from our community</p>
+    </section>
+
+    <section id="faq" style="background:#050a18;">
+        <h2 class="section-title">Common Questions</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="faq-item"><h3>01. What is the 9/15 EMA Logic?</h3><p>It's a momentum strategy that identifies trend reversals using scientific crossovers.</p></div>
+            <div class="faq-item"><h3>02. Is it free to join Telegram?</h3><p>Yes, all daily market insights and signals are 100% free.</p></div>
+            <div class="faq-item"><h3>03. How many backtests have you done?</h3><p>We have rigorously tested our logic over 500+ times.</p></div>
+            <div class="faq-item"><h3>04. Can I use this on mobile?</h3><p>Yes, our tools are fully optimized for the TradingView app.</p></div>
+            <div class="faq-item"><h3>05. What version of Pine Script is used?</h3><p>We strictly use the latest Pine Script v5 for development.</p></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Connect With Us</h2>
+        <div class="contact-box">
+            <form action="mailto:algotrader915@gmail.com" method="post" enctype="text/plain">
+                <div class="form-row"><input type="text" name="name" placeholder="Full Name" required></div>
+                <div class="form-row"><input type="email" name="email" placeholder="Email Address" required></div>
+                <div class="form-row"><textarea name="message" rows="6" placeholder="Your Message" required></textarea></div>
+                <button type="submit" class="submit-btn">Send Secure Message</button>
+            </form>
+        </div>
+    </section>
+
+    <a href="https://t.me/algotrading915" class="floating-tg">JOIN</a>
+
+    <footer>
+        <h2 style="color: white;">AlgoTrader 915 | Systematic Discipline</h2>
+        <p>Email: algotrader915@gmail.com | © 2026</p>
+        <p style="font-size:0.8rem; margin-top:30px; color:#475569;">Risk Disclosure: Trading involves risk. All tools are for educational use.</p>
+    </footer>
+
+</body>
+</html>
